@@ -2,6 +2,16 @@
 
 タップでふわっと浮いて、障害物を避けながらどこまで飛べるかに挑む一人用の web ゲームです。
 
+**▶ 遊ぶ: https://work-furukawa.github.io/unchi-flight/**
+
+| <img src="assets/icon-pc.svg" width="72" alt=""> | <img src="assets/icon-phone.svg" width="72" alt=""> |
+|:---:|:---:|
+| PC | スマホ |
+
+PCでもスマホでも、ブラウザだけで遊べます。インストールは不要です。
+
+## 遊び方
+
 - 操作: タップ / クリック / スペースキー（一時停止は P か Esc）
 - 記録と設定は、遊んでいるブラウザの中に保存されます
 
