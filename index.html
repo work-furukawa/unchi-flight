@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>うんち飛行</title>
+<meta name="description" content="タップでふわっと浮いて、障害物を避けながらどこまでも飛ぶ一人用ゲーム">
+<meta name="theme-color" content="#2a9fe8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💩</text></svg>">
+<link rel="preload" href="assets/potta-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<div id="hud" hidden>
+  <p class="distance"><span id="distance">0</span>m</p>
+  <p id="hud-best"></p>
+  <button id="pause" class="round" type="button" aria-label="一時停止">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+  </button>
+</div>
+
+<p id="count" role="status" hidden></p>
+
+<main id="title" class="screen">
+  <header class="brand">
+    <span class="logo" role="img" aria-label="@艦長"></span>
+    <h1>うんち飛行</h1>
+  </header>
+  <p class="howto">タップかスペースキーで、ふわっと浮く</p>
+  <div id="levels" role="group" aria-label="難易度を選んで開始"></div>
+  <button id="open-settings" class="button" type="button">設定</button>
+</main>
+
+<section id="paused" class="screen" aria-label="一時停止" hidden>
+  <h2>一時停止</h2>
+  <div class="actions">
+    <button id="resume" class="button primary" type="button">再開</button>
+    <button class="button to-title" type="button">タイトルへ</button>
+  </div>
+</section>
+
+<section id="result" class="screen" aria-labelledby="cause" hidden>
+  <h2 id="cause"></h2>
+  <p class="score"><span id="score">0</span>m</p>
+  <p id="record"></p>
+  <div class="actions">
+    <button id="retry" class="button primary" type="button">もう一度</button>
+    <button class="button to-title" type="button">タイトルへ</button>
+  </div>
+</section>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog">
+    <h2 id="settings-title">設定</h2>
+    <fieldset>
+      <legend>うんち</legend>
+      <div id="characters" class="choices"></div>
+    </fieldset>
+    <fieldset>
+      <legend>背景</legend>
+      <div id="backgrounds" class="choices"></div>
+    </fieldset>
+    <fieldset>
+      <legend>障害物</legend>
+      <div id="obstacles" class="choices"></div>
+      <p id="obstacle-note" role="status">いくつでも選べます</p>
+    </fieldset>
+    <label class="switch"><span>音</span><input id="sound" type="checkbox" role="switch"></label>
+    <button class="button primary" type="submit">閉じる</button>
+  </form>
+</dialog>
+
+<noscript>このゲームで遊ぶには JavaScript を有効にしてください。</noscript>
+</body>
+</html>
