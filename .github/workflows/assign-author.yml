@@ -1,0 +1,24 @@
+name: Assign PR author
+
+on:
+  pull_request:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  assign:
+    # bot と、書き込み権限のない fork からの PR は担当者に設定できないので対象外
+    if: >-
+      github.event.pull_request.user.type != 'Bot' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: PR 作成者を Assignees に追加
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          ISSUE: repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}
+        run: gh api "$ISSUE/assignees" -f "assignees[]=$AUTHOR" --jq '.assignees[].login'
